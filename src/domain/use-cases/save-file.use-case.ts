@@ -12,11 +12,11 @@ export interface Options {
 
 export class SaveFile implements SaveFileUseCase {
 
-    constructor() {
+    constructor(
         /**
          * repository: StorageRepository
          */
-    }
+    ) { }
 
     execute({
         fileContent,
@@ -27,11 +27,11 @@ export class SaveFile implements SaveFileUseCase {
         try {
             fs.mkdirSync(fileDestination, { recursive: true });
             fs.writeFileSync(`${fileDestination}/${fileName}.txt`, fileContent);
-            console.log('File created!!!!');
+            //console.log('File created!');
             return true;
             
         } catch (error) {
-            console.log(error);
+            //console.log(error);
             return false;
         }
     }
